@@ -1,0 +1,772 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FlustWave — личная медиатека для Windows</title>
+    <meta
+      name="description"
+      content="Соберите фильмы, сериалы и аниме в личную коллекцию FlustWave для Windows. Локальное хранение, темы и поиск по TMDB."
+    />
+    <link rel="icon" href="icon.svg" />
+    <meta name="theme-color" content="#0d0b15" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        color-scheme: dark;
+        scroll-padding-top: 22px;
+      }
+      body {
+        margin: 0;
+        background: #0d0b15;
+        color: #f7f5ff;
+        font:
+          16px/1.55 "Segoe UI",
+          Arial,
+          sans-serif;
+        --muted: #bbb6cf;
+        --edge: #ffffff1c;
+        --lav: #c5b2ff;
+      }
+      button,
+      a {
+        color: inherit;
+        font: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      button {
+        border: none;
+        background: none;
+        padding: 0;
+      }
+      button:hover,
+      a:hover {
+        color: var(--lav);
+      }
+      :focus-visible {
+        outline: 3px solid #a09afa;
+        outline-offset: 4px;
+      }
+      header,
+      footer,
+      .row,
+      nav,
+      .brand,
+      .lang,
+      .cta,
+      .tabs {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      header,
+      footer,
+      section {
+        width: min(1120px, 91%);
+        margin: auto;
+      }
+      header,
+      footer {
+        height: 84px;
+        justify-content: space-between;
+      }
+      header {
+        position: relative;
+        z-index: 2;
+      }
+      nav {
+        gap: 34px;
+        color: var(--muted);
+        font-size: 15px;
+      }
+      .brand {
+        gap: 8px;
+        font-weight: 750;
+        font-size: 23px;
+        letter-spacing: -0.9px;
+      }
+      .brand img {
+        width: 42px;
+        margin-left: -4px;
+      }
+      .lang {
+        padding: 4px;
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+        background: #171420;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .lang button {
+        padding: 4px 10px;
+        border-radius: 8px;
+        color: var(--muted);
+      }
+      .lang [aria-pressed="true"] {
+        background: #3c3256;
+        color: white;
+      }
+      .hero {
+        position: relative;
+        text-align: center;
+        isolation: isolate;
+        padding: 67px 0 52px;
+      }
+      .sky {
+        position: absolute;
+        z-index: -1;
+        top: -84px;
+        width: 100%;
+        height: 850px; mask-image:linear-gradient(black 75%,transparent);
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse 63% 66% at 50% 64%, #55269e88, transparent),
+          linear-gradient(#0d0b15, #150f28 67%, transparent);
+      }
+      #wave {
+        width: 100%;
+        position: absolute;
+        left: 0;
+        top: 35px;
+        height: 610px;
+      }
+      .hero h1 {
+        font-size: clamp(48px, 5.45vw, 82px);
+        line-height: 1.05;
+        letter-spacing: -0.057em;
+        margin: 0 auto 23px;
+        font-weight: 750;
+      }
+      .hero h1 span {
+        display: block;
+        background: linear-gradient(
+          105deg,
+          #b7a8ff 25%,
+          #c08bff 53%,
+          #ffb1db 80%
+        );
+        background-clip: text;
+        color: transparent;
+      }
+      .lead {
+        font-size: clamp(17px, 1.45vw, 21px);
+        color: #c6bfd8;
+        max-width: 615px;
+        width: 91%;
+        margin: 0 auto 30px;
+        text-wrap: balance;
+      }
+      .cta {
+        width: fit-content;
+        margin: auto;
+        padding: 16px 25px;
+        gap: 12px;
+        color: #1b1230;
+        background: linear-gradient(113deg, #ded4ff, #b598ff);
+        border-radius: 15px;
+        box-shadow:
+          0 7px 35px #8a55fb36,
+          inset 0 1px 1px #ffffff92;
+        font-weight: 650;
+        font-size: 17px;
+        transition: 0.2s;
+      }
+      .cta:hover {
+        color: #160d28;
+        transform: translateY(-2px);
+        filter: brightness(1.08);
+      }
+      .row {
+        gap: 13px;
+        color: var(--muted);
+        font-size: 14px;
+        margin: 15px 0 43px;
+        flex-wrap: wrap;
+      }
+      .row a {
+        border-bottom: 1px solid #ffffff40;
+      }
+      .row a:before {
+        content: "";
+        display: inline-block;
+      }
+      .row span:after {
+        content: "";
+        display: inline-block;
+        margin-left: 13px;
+        height: 12px;
+        width: 1px;
+        background: #ffffff3b;
+      }
+      figure {
+        width: min(1060px, 90%);
+        margin: auto;
+        position: relative;
+      }
+      .screen {
+        width: 100%;
+        display: block;
+        overflow: hidden;
+        border-radius: 22px;
+        padding: 7px;
+        border: 1px solid #dac4ff50;
+        background: linear-gradient(150deg, #b080ff42, #ffffff08);
+        box-shadow:
+          0 30px 85px #09041199,
+          0 -12px 75px #8f5bff20;
+      }
+      .screen img {
+        width: 100%;
+        display: block;
+        border-radius: 15px;
+      }
+      .tabs {
+        margin: 24px auto 0;
+        gap: 6px;
+      }
+      .tabs button {
+        color: var(--muted);
+        padding: 8px 17px;
+        border-radius: 30px;
+        font-size: 15px;
+      }
+      .tabs button[aria-pressed="true"] {
+        background: #2e2345;
+        color: #dfd1ff;
+        box-shadow: inset 0 0 0 1px #b795ff44;
+      }
+      .tabs button:hover {
+        color: white;
+      }
+      section {
+        padding: 65px 0;
+      }
+      h2 {
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.1;
+        letter-spacing: -0.047em;
+        margin: 0 0 38px;
+        text-align: center;
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      article {
+        border: 1px solid var(--edge);
+        padding: 29px;
+        background: linear-gradient(145deg, #1f1930, #151220);
+        border-radius: 22px;
+      }
+      article svg {
+        width: 29px;
+        color: var(--lav);
+        height: 29px;
+      }
+      h3 {
+        margin: 20px 0 9px;
+        font-size: 21px;
+        letter-spacing: -0.025em;
+      }
+      article p,
+      details p {
+        margin: 0;
+        color: var(--muted);
+      }
+      #faq {
+        max-width: 820px;
+        padding-bottom: 100px;
+      }
+      details {
+        border-bottom: 1px solid var(--edge);
+      }
+      summary {
+        font-size: 18px;
+        font-weight: 600;
+        display: flex;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 20px 0;
+        cursor: pointer;
+        list-style: none;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      summary:after {
+        content: "+";
+        color: var(--lav);
+        font-size: 24px;
+        line-height: 1.1;
+      }
+      details[open] summary:after {
+        transform: rotate(45deg);
+      }
+      details p {
+        padding: 0 0 22px;
+      }
+      details a {
+        color: var(--lav);
+        text-decoration: underline;
+      }
+      footer {
+        border-top: 1px solid var(--edge);
+        height: 105px;
+      }
+      footer > a:last-child {
+        color: var(--muted);
+      }
+      dialog {
+        width: min(98vw, 1440px);
+        max-width: 98vw;
+        padding: 0;
+        border: 1px solid var(--edge);
+        border-radius: 12px;
+        background: #171320;
+      }
+      dialog::backdrop {
+        background: #070411ed;
+      }
+      dialog img {
+        width: 100%;
+        max-height: 85vh;
+        object-fit: contain;
+        display: block;
+      }
+      dialog button {
+        display: block;
+        margin: 8px 18px 8px auto;
+        color: var(--lav);
+      }
+      @media (max-width: 850px) {
+        .features {
+          grid-template-columns: 1fr 1fr;
+        }
+        nav {
+          gap: 16px;
+        }
+        .hero {
+          padding: 48px 0 20px;
+        }
+        #wave {
+          opacity: 0.65;
+        }
+      }
+      @media (max-width: 660px) {
+        header {
+          height: 68px;
+        }
+        nav {
+          display: none;
+        }
+        .hero {
+          padding-top: 40px;
+        }
+        .hero h1 {
+          font-size: clamp(32px, 9vw, 52px);
+          margin-bottom: 20px;
+        }
+        .lead {
+          font-size: 16px;
+          max-width: 380px;
+        }
+        .cta {
+          font-size: 16px;
+          padding: 14px 18px;
+        }
+        .row {
+          font-size: 12px;
+          gap: 8px;
+          margin: 14px 0 34px;
+        }
+        .row span:after {
+          margin-left: 8px;
+        }
+        .features {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        article {
+          padding: 22px;
+        }
+        h3 {
+          margin: 10px 0 6px;
+        }
+        section {
+          padding: 38px 0;
+        }
+        h2 {
+          margin-bottom: 25px;
+        }
+        figure {
+          width: 94%;
+        }
+        .screen {
+          padding: 4px;
+          border-radius: 13px;
+        }
+        .screen img {
+          border-radius: 9px;
+        }
+        .tabs {
+          gap: 0;
+          margin-top: 15px;
+        }
+        .tabs button {
+          padding: 8px 10px;
+          font-size: 13px;
+        }
+        .brand {
+          font-size: 21px;
+        }
+        #wave {
+          height: 465px;
+          top: 85px;
+        }
+        .sky {
+          height: 620px;
+        }
+        summary {
+          font-size: 16px;
+        }
+        #faq {
+          padding-bottom: 50px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        .cta {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <a class="brand" href="#top"><img src="icon.svg" alt="" />FlustWave</a>
+      <nav>
+        <a href="#screens" data-en="Screenshots">Скриншоты</a
+        ><a href="#features" data-en="Features">Возможности</a
+        ><a href="#faq">FAQ</a>
+      </nav>
+      <div class="lang">
+        <button aria-pressed="true" lang="ru">RU</button
+        ><button aria-pressed="false" lang="en">EN</button>
+      </div>
+    </header>
+    <main>
+      <div class="hero">
+        <div class="sky">
+          <svg
+            id="wave"
+            aria-hidden="true"
+            viewBox="0 0 1440 620"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="w">
+                <stop stop-color="#7171ff" />
+                <stop offset=".34" stop-color="#995dff" stop-opacity=".05" />
+                <stop offset=".63" stop-color="#aa74ff" stop-opacity=".05" />
+                <stop offset="1" stop-color="#ee79fa" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1>
+          <b data-en="Your library.">Ваша медиатека.</b
+          ><span data-en="Your style.">В вашем стиле.</span>
+        </h1>
+        <p
+          class="lead"
+          data-en="Keep films, series and anime in one place. Track what you watch and pick what’s next. No sign-up required."
+        >
+          Фильмы, сериалы и аниме в одном месте. Отмечайте просмотренное и
+          выбирайте, что посмотреть дальше. Без регистрации.
+        </p>
+        <a
+          class="cta"
+          id="download"
+          href="https://github.com/flustwave-app/flustwave/releases/latest"
+          ><svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M0 3l8-1v7H0zm10-1.3L20 0v9H10zM0 11h8v7l-8-1zm10 0h10v9l-10-1.7z"
+            /></svg
+          ><span>Скачать для Windows (.exe)</span></a
+        >
+        <div class="row">
+          <span id="version" aria-live="polite">Windows x64</span
+          ><a
+            href="https://github.com/flustwave-app/flustwave/releases"
+            data-en="All releases ↗"
+            >Все релизы ↗</a
+          >
+        </div>
+        <figure id="screens">
+          <button class="screen">
+            <img
+              id="preview"
+              src="library-ru.jpg"
+              alt="Медиатека FlustWave"
+              fetchpriority="high"
+            />
+          </button>
+          <figcaption class="tabs">
+            <button aria-pressed="true" data-en="Library">Медиатека</button
+            ><button aria-pressed="false" data-en="Themes">Оформление</button
+            ><button aria-pressed="false" data-en="Random pick">
+              Случайный выбор
+            </button>
+          </figcaption>
+        </figure>
+      </div>
+      <section id="features">
+        <h2 data-en="Inside FlustWave">Возможности FlustWave</h2>
+        <div class="features"></div>
+      </section>
+      <section id="faq">
+        <h2 data-en="Frequently asked questions">Частые вопросы</h2>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#top"><img src="icon.svg" alt="" />FlustWave</a
+      ><a href="https://github.com/flustwave-app/flustwave">GitHub ↗</a>
+    </footer>
+    <dialog><button data-en="Close ×">Закрыть ×</button><img alt="" /></dialog>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        all = (s) => [...document.querySelectorAll(s)];
+      let lang = "ru",
+        slide = 0,
+        asset,
+        failed = false;
+      for (let i = 0; i < 42; i++)
+        $("#wave").insertAdjacentHTML(
+          "beforeend",
+          '<path fill="none" stroke="url(#w)" opacity=".44" d="M-10 ' +
+            (201 + i * 5) +
+            " C285 " +
+            (280 - i * 6) +
+            " 279 " +
+            (565 + i * 3) +
+            " 720 510 S1155 " +
+            (80 + i * 10) +
+            " 1450 " +
+            (292 - i * 4) +
+            '"/>',
+        );
+      const features = [
+        [
+          "M3 5q9-5 18 0v14q-9 5-18 0zM3 5q9 6 18 0M3 12q9 6 18 0",
+          "Коллекция на вашем ПК",
+          "Your library stays local",
+          "Записи и обложки хранятся на компьютере. Открывайте медиатеку без интернета и регистрации.",
+          "Titles and covers are saved on your computer. Browse offline without creating an account.",
+        ],
+        [
+          "M3 12a9 9 0 1 1 18 0q0 4-5 4h-2q-2 0-1 3t-3 2a9 9 0 0 1-7-9M7 11h.6M10 7h.6M15 8h.6M17 12h.6",
+          "Свои градиенты",
+          "Custom gradients",
+          "Смешивайте до пяти цветов, меняйте угол градиента и сохраняйте любимые сочетания в пресетах.",
+          "Blend up to five colors, adjust the angle and save your favorite combinations as presets.",
+        ],
+        [
+          "M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6",
+          "Поиск по TMDB",
+          "TMDB search",
+          "Введите название и выберите фильм или сериал. FlustWave подставит обложку, тип и рейтинг. Для поиска нужен ключ TMDB.",
+          "Search by title and select a movie or series to fill in its cover, type and rating. Requires a TMDB key.",
+        ],
+        [
+          "M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2",
+          "Автоснимки",
+          "Automatic snapshots",
+          "Задайте расписание и число снимков. Если удалите запись по ошибке, сможете восстановить предыдущий список.",
+          "Choose how often to take snapshots and how many to keep. Restore a previous list after an accidental deletion.",
+        ],
+        [
+          "M3 6q0-3 3-3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3zM7 7h.5M12 12h.5M17 17h.5",
+          "Что посмотреть?",
+          "What’s next?",
+          "Нажмите на кубик и получите случайный тайтл из «Позже». Начните просмотр одним кликом.",
+          "Roll the dice to pick a title from Later, then mark it as Watching in one click.",
+        ],
+        [
+          "M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6",
+          "Автообновления",
+          "App updates",
+          "При запуске приложение проверит, есть ли новая версия. Вы сами решаете, когда скачать её и перезапустить FlustWave.",
+          "FlustWave checks for updates at startup. You decide when to download and restart.",
+        ],
+      ];
+      const faq = [
+        [
+          "Можно ли смотреть фильмы в FlustWave?",
+          "Can I stream movies in FlustWave?",
+          "Это личный каталог для учёта просмотров. Фильмы и сериалы вы смотрите на привычных площадках.",
+          "FlustWave tracks your viewing history. Keep watching movies and shows on your usual services.",
+        ],
+        [
+          "Как установить приложение?",
+          "How do I install it?",
+          "Скачайте установщик .exe для Windows x64, запустите его и выберите папку. На следующем шаге можно создать ярлык на рабочем столе.",
+          "Download the Windows x64 installer, run it and choose a folder. You can add a desktop shortcut on the next screen.",
+        ],
+        [
+          "Почему появляется предупреждение SmartScreen?",
+          "Why might SmartScreen show a warning?",
+          "Установщик не подписан цифровой подписью. Windows может предупредить о неизвестном издателе. Проверьте, что файл скачан со страницы релизов flustwave-app/flustwave. Если сомневаетесь, отмените установку.",
+          "The installer is unsigned. Windows may flag an unknown publisher. Check that the file came from flustwave-app/flustwave on GitHub. If in doubt, cancel installation.",
+        ],
+        [
+          "Как перенести свою коллекцию?",
+          "How do I move my library?",
+          "В разделе «Настройки → Данные» сохраните ZIP с записями и обложками. На другом ПК выберите «Импорт ZIP». Для Кинопоиска и Letterboxd доступен импорт CSV.",
+          "In Settings → Data, save a ZIP with your titles and covers. Select Import ZIP on the other PC. Kinopoisk and Letterboxd lists can be imported from CSV.",
+        ],
+        [
+          "Какие данные уходят в интернет?",
+          "What goes online?",
+          "Проверка обновлений обращается к GitHub. Если подключить TMDB, для поиска и получения обложек в сервис отправляются названия тайтлов.",
+          "Update checks contact GitHub. If you enable TMDB, search and cover requests send titles to that service.",
+        ],
+      ];
+      const pair = (a, b) => (lang === "en" ? b : a);
+      function preview() {
+        all(".tabs button").forEach((b, i) =>
+          b.setAttribute("aria-pressed", i === slide),
+        );
+        $("#preview").src =
+          ["library", "themes", "pick"][slide] + "-" + lang + ".jpg";
+        $("#preview").alt =
+          all(".tabs button")[slide].textContent + " · FlustWave";
+        $(".screen").ariaLabel = pair("Увеличить снимок", "Enlarge screenshot");
+      }
+      function info() {
+        $("#download span").textContent = failed
+          ? pair("Скачать на GitHub", "Download on GitHub")
+          : pair("Скачать для Windows (.exe)", "Download for Windows (.exe)");
+        $("#version").textContent = asset
+          ? asset.v +
+            " · " +
+            (asset.size / 1e6).toLocaleString(lang, {
+              maximumFractionDigits: 1,
+            }) +
+            pair(" МБ", " MB") +
+            " · x64"
+          : failed
+            ? pair("Версия на GitHub", "See GitHub for version")
+            : "Windows x64";
+      }
+      function render() {
+        document.documentElement.lang = lang;
+        document.title = pair(
+          "FlustWave — личная медиатека для Windows",
+          "FlustWave — personal media library for Windows",
+        );
+        all("[data-en]").forEach((el) => {
+          el.dataset.ru ??= el.textContent;
+          el.textContent = pair(el.dataset.ru, el.dataset.en);
+        });
+        all(".lang button").forEach((b) =>
+          b.setAttribute("aria-pressed", lang === b.lang),
+        );
+        $(".features").innerHTML = features
+          .map(
+            ([path, a, b, c, d]) =>
+              '<article><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="' +
+              path +
+              '"/></svg><h3>' +
+              pair(a, b) +
+              "</h3><p>" +
+              pair(c, d) +
+              "</p></article>",
+          )
+          .join("");
+        all("details").forEach((x) => x.remove());
+        faq.forEach(([a, b, c, d], i) =>
+          $("#faq").insertAdjacentHTML(
+            "beforeend",
+            "<details><summary>" +
+              pair(a, b) +
+              "</summary><p>" +
+              pair(c, d) +
+              (i === 2
+                ? ' <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Learn ↗</a>'
+                : "") +
+              "</p></details>",
+          ),
+        );
+        preview();
+        info();
+      }
+      try {
+        if (localStorage.lang === "en") lang = "en";
+      } catch {}
+      all(".lang button").forEach(
+        (b) =>
+          (b.onclick = () => {
+            lang = b.lang;
+            render();
+            try {
+              localStorage.lang = lang;
+            } catch {}
+          }),
+      );
+      all(".tabs button").forEach(
+        (b, i) =>
+          (b.onclick = () => {
+            slide = i;
+            preview();
+          }),
+      );
+      const modal = $("dialog");
+      $(".screen").onclick = () => {
+        modal.querySelector("img").src = $("#preview").src;
+        modal.querySelector("img").alt = $("#preview").alt;
+        modal.showModal();
+      };
+      modal.onclick = () => modal.close();
+      render();
+      async function latest() {
+        try {
+          const res = await fetch(
+            "https://api.github.com/repos/flustwave-app/flustwave/releases/latest",
+            { signal: AbortSignal.timeout(8000), cache: "no-store" },
+          );
+          if (!res.ok) throw Error();
+          const r = await res.json(),
+            file = r.assets.find(
+              (x) =>
+                /^FlustWave[-. ]Setup[-. ].*\.exe$/i.test(x.name) && x.size > 0,
+            );
+          if (
+            !file?.browser_download_url.startsWith(
+              "https://github.com/flustwave-app/flustwave/releases/download/",
+            )
+          )
+            throw Error();
+          asset = { v: r.tag_name, size: file.size };
+          $("#download").href = file.browser_download_url;
+        } catch {
+          failed = true;
+        }
+        info();
+      }
+      latest();
+    </script>
+  </body>
+</html>

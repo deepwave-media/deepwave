@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs><linearGradient id="iris" x2="0.8" y2="1">
+    <stop stop-color="#e1d7ff"/><stop offset="1" stop-color="#916aff"/>
+  </linearGradient></defs>
+  <circle cx="128" cy="128" r="102.4" fill="url(#iris)"/>
+  <path fill="#191635" d="M101 82 Q101 75 108 79 L177 123 Q185 128 177 133 L108 177 Q101 181 101 174Z"/>
+</svg>
