@@ -4,14 +4,15 @@
 
 # FlustWave
 
-**Your personal media library for Windows**<br>
-**Личная медиатека для Windows**
+**Your personal media library for Windows, iPhone and web**<br>
+**Личная медиатека для Windows, iPhone и браузера**
 
 [![Latest release](https://img.shields.io/github/v/release/flustwave-app/flustwave?label=release&color=bdaaff&style=flat-square)](https://github.com/flustwave-app/flustwave/releases/latest)
 ![Platform](https://img.shields.io/badge/Windows-x64-8273da?style=flat-square)
 ![Interface](https://img.shields.io/badge/UI-RU%20%2F%20EN-534888?style=flat-square)
 
 [![Download for Windows](https://img.shields.io/badge/Download_for_Windows-EXE-c6b6ff?style=for-the-badge)](https://github.com/flustwave-app/flustwave/releases/latest)
+[![Open web app for iOS and browsers](https://img.shields.io/badge/Web_App-iOS_%2F_Browser-8870d8?style=for-the-badge)](https://flustwave-source.vercel.app)
 
 [English](#english) · [Русский](#русский) · [All releases / Все релизы](https://github.com/flustwave-app/flustwave/releases)
 
@@ -46,6 +47,8 @@ Keep track of films, TV shows and anime on your PC. Mark what you're watching, r
 - **Обновления.** При запуске FlustWave проверяет GitHub. Вы выбираете, когда скачать обновление и перезапустить приложение.
 
 [![Скачать для Windows](https://img.shields.io/badge/Скачать_для_Windows-EXE-c6b6ff?style=for-the-badge)](https://github.com/flustwave-app/flustwave/releases/latest)
+
+[Открыть веб-версию для iOS и браузера ↗](https://flustwave-source.vercel.app)
 
 В разделе **Assets** скачайте и запустите файл с расширением `.exe`. Установщик не подписан цифровой подписью. Если SmartScreen покажет предупреждение, проверьте источник файла. Если сомневаетесь, отмените установку.
 

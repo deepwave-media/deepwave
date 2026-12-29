@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>FlustWave — личная медиатека для Windows</title>
+    <title>FlustWave — личная медиатека для Windows, iPhone и браузера</title>
     <meta
       name="description"
-      content="Соберите фильмы, сериалы и аниме в личную коллекцию FlustWave для Windows. Локальное хранение, темы и поиск по TMDB."
+      content="Соберите фильмы, сериалы и аниме в личную коллекцию FlustWave для Windows, iPhone и браузера. Локальное хранение, темы и поиск по TMDB."
     />
     <link rel="icon" href="icon.svg" />
     <meta name="theme-color" content="#0d0b15" />
@@ -121,7 +121,8 @@
         z-index: -1;
         top: -84px;
         width: 100%;
-        height: 850px; mask-image:linear-gradient(black 75%,transparent);
+        height: 850px;
+        mask-image: linear-gradient(black 75%, transparent);
         overflow: hidden;
         background:
           radial-gradient(ellipse 63% 66% at 50% 64%, #55269e88, transparent),
@@ -159,6 +160,62 @@
         width: 91%;
         margin: 0 auto 30px;
         text-wrap: balance;
+      }
+
+      .actions {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        align-items: stretch;
+      }
+      .actions .cta {
+        margin: 0;
+      }
+      .cta.web {
+        background: #251d3ce6;
+        box-shadow: inset 0 0 0 1px #ba9aff94;
+        color: #eee7ff;
+      }
+      .cta.web:hover {
+        background: #382859;
+        color: white;
+      }
+      .cta.web svg {
+        color: var(--lav);
+      }
+      @media (max-width: 740px) {
+        .actions {
+          flex-direction: column;
+          width: min(92%, 340px);
+          margin: auto;
+          gap: 10px;
+        }
+        .actions .cta {
+          width: 100%;
+          padding: 14px 9px;
+          font-size: clamp(14px, 4vw, 16px);
+          gap: 8px;
+        }
+      }
+      .features article:last-child {
+        grid-column: 1/-1;
+        background: linear-gradient(115deg, #2a2044, #191429);
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        column-gap: 14px;
+      }
+      .features article:last-child h3 {
+        margin: 0;
+      }
+      .features article:last-child p {
+        grid-column: 1/-1;
+        margin-top: 12px;
+      }
+      .features a {
+        color: var(--lav);
+        text-decoration: underline;
+        text-underline-offset: 3px;
       }
       .cta {
         width: fit-content;
@@ -491,22 +548,48 @@
           Фильмы, сериалы и аниме в одном месте. Отмечайте просмотренное и
           выбирайте, что посмотреть дальше. Без регистрации.
         </p>
-        <a
-          class="cta"
-          id="download"
-          href="https://github.com/flustwave-app/flustwave/releases/latest"
-          ><svg
-            width="20"
-            height="20"
-            viewBox="0 0 20 20"
-            fill="currentColor"
-            aria-hidden="true"
+        <div class="actions">
+          <a
+            class="cta"
+            id="download"
+            href="https://github.com/flustwave-app/flustwave/releases/latest"
+            ><svg
+              width="20"
+              height="20"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                d="M0 3l8-1v7H0zm10-1.3L20 0v9H10zM0 11h8v7l-8-1zm10 0h10v9l-10-1.7z"
+              /></svg
+            ><span>Скачать для Windows (.exe)</span></a
           >
-            <path
-              d="M0 3l8-1v7H0zm10-1.3L20 0v9H10zM0 11h8v7l-8-1zm10 0h10v9l-10-1.7z"
-            /></svg
-          ><span>Скачать для Windows (.exe)</span></a
-        >
+
+          <a
+            class="cta web"
+            href="https://flustwave-source.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <rect x="5" y="2" width="14" height="20" rx="3" />
+              <path d="M10 5h4M11 19h2" />
+            </svg>
+            <span data-en="Web App / iPhone (PWA)"
+              >Веб-версия / iPhone (PWA)</span
+            ></a
+          >
+        </div>
         <div class="row">
           <span id="version" aria-live="polite">Windows x64</span
           ><a
@@ -568,6 +651,10 @@
             (292 - i * 4) +
             '"/>',
         );
+      const webLink = (label) =>
+        '<a href="https://flustwave-source.vercel.app" target="_blank" rel="noopener noreferrer">' +
+        label +
+        "</a>";
       const features = [
         [
           "M3 5q9-5 18 0v14q-9 5-18 0zM3 5q9 6 18 0M3 12q9 6 18 0",
@@ -611,6 +698,17 @@
           "При запуске приложение проверит, есть ли новая версия. Вы сами решаете, когда скачать её и перезапустить FlustWave.",
           "FlustWave checks for updates at startup. You decide when to download and restart.",
         ],
+        [
+          "M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M10 5h4M11 19h2",
+          "FlustWave на iPhone",
+          "FlustWave on iPhone",
+          "Откройте " +
+            webLink("веб-версию") +
+            " в Safari и выберите «Поделиться» → «На экран Домой». Чтобы перенести коллекцию, сохраните ZIP на ПК и импортируйте его в приложении на iPhone через «Настройки» → «Данные».",
+          "Open the " +
+            webLink("web app") +
+            " in Safari and choose Share → Add to Home Screen. To bring your collection over, save a ZIP on your PC, then import it under Settings → Data in the iPhone app.",
+        ],
       ];
       const faq = [
         [
@@ -620,8 +718,8 @@
           "FlustWave tracks your viewing history. Keep watching movies and shows on your usual services.",
         ],
         [
-          "Как установить приложение?",
-          "How do I install it?",
+          "Как установить FlustWave на Windows?",
+          "How do I install FlustWave on Windows?",
           "Скачайте установщик .exe для Windows x64, запустите его и выберите папку. На следующем шаге можно создать ярлык на рабочем столе.",
           "Download the Windows x64 installer, run it and choose a folder. You can add a desktop shortcut on the next screen.",
         ],
@@ -632,8 +730,24 @@
           "The installer is unsigned. Windows may flag an unknown publisher. Check that the file came from flustwave-app/flustwave on GitHub. If in doubt, cancel installation.",
         ],
         [
-          "Как перенести свою коллекцию?",
-          "How do I move my library?",
+          "Как добавить FlustWave на экран Домой iPhone?",
+          "How do I add FlustWave to my iPhone Home Screen?",
+          "Откройте " +
+            webLink("FlustWave") +
+            " в Safari. Нажмите «Поделиться» → «На экран Домой». Если появится переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить» и запустите FlustWave с экрана Домой.",
+          "Open " +
+            webLink("FlustWave") +
+            " in Safari. Tap Share → Add to Home Screen. If you see Open as Web App, turn it on. Tap Add, then launch FlustWave from the Home Screen.",
+        ],
+        [
+          "Как перенести коллекцию с ПК на iPhone?",
+          "How do I move my collection from PC to iPhone?",
+          "На ПК откройте «Настройки» → «Данные» → «Сохранить ZIP». Перенесите архив в «Файлы» на iPhone, например через iCloud Drive. Откройте FlustWave с экрана Домой и выберите «Настройки» → «Данные» → «Импорт ZIP». Выберите архив, не распаковывая его.",
+          "On your PC, choose Settings → Data → Save ZIP. Transfer the archive to Files on your iPhone, for example via iCloud Drive. Launch FlustWave from the Home Screen and select Settings → Data → Import ZIP. Choose the archive without unzipping it.",
+        ],
+        [
+          "Как перенести свою коллекцию на другой ПК?",
+          "How do I move my library to another PC?",
           "В разделе «Настройки → Данные» сохраните ZIP с записями и обложками. На другом ПК выберите «Импорт ZIP». Для Кинопоиска и Letterboxd доступен импорт CSV.",
           "In Settings → Data, save a ZIP with your titles and covers. Select Import ZIP on the other PC. Kinopoisk and Letterboxd lists can be imported from CSV.",
         ],
@@ -674,8 +788,8 @@
       function render() {
         document.documentElement.lang = lang;
         document.title = pair(
-          "FlustWave — личная медиатека для Windows",
-          "FlustWave — personal media library for Windows",
+          "FlustWave — личная медиатека для Windows, iPhone и браузера",
+          "FlustWave — personal media library for Windows, iPhone and web",
         );
         all("[data-en]").forEach((el) => {
           el.dataset.ru ??= el.textContent;
