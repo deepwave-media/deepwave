@@ -375,7 +375,54 @@
         border-top: 1px solid var(--edge);
         height: 105px;
       }
-      footer > a:last-child {
+      .telegram,
+      .social {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .telegram svg {
+        color: var(--lav);
+      }
+      .social {
+        gap: 22px;
+      }
+      @media (min-width: 661px) and (max-width: 790px) {
+        header .telegram span {
+          display: none;
+        }
+        header .telegram {
+          padding: 8px;
+        }
+      }
+      @media (max-width: 660px) {
+        header nav {
+          margin-left: auto;
+          margin-right: 10px;
+          display: flex;
+        }
+        header nav > a:not(.telegram),
+        header .telegram span {
+          display: none;
+        }
+        header .telegram {
+          justify-content: center;
+          width: 42px;
+          height: 42px;
+          border-radius: 12px;
+          background: #211b32;
+          border: 1px solid var(--edge);
+        }
+      }
+      @media (max-width: 470px) {
+        body footer {
+          flex-direction: column;
+          justify-content: center;
+          gap: 9px;
+          height: 130px;
+        }
+      }
+      .social {
         color: var(--muted);
       }
       dialog {
@@ -418,9 +465,7 @@
         header {
           height: 68px;
         }
-        nav {
-          display: none;
-        }
+
         .hero {
           padding-top: 40px;
         }
@@ -512,6 +557,24 @@
         <a href="#screens" data-en="Screenshots">Скриншоты</a
         ><a href="#features" data-en="Features">Возможности</a
         ><a href="#faq">FAQ</a>
+        <a
+          class="telegram"
+          href="https://t.me/flustwave_app"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram"
+          ><svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M21.7 3.1c-.4-.3-1-.2-1.8.1L2.7 9.9c-1.5.6-1.5 1.4-.2 1.8l4.4 1.4L17.5 6.6c.5-.3.8 0 .4.4l-8.6 7.8-.3 4.4c.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.9.5 1.5.2 1.8-.9L22 4.8c.2-.9.1-1.4-.3-1.7Z"
+            /></svg
+          ><span>Telegram</span></a
+        >
       </nav>
       <div class="lang">
         <button aria-pressed="true" lang="ru">RU</button
@@ -625,8 +688,27 @@
       </section>
     </main>
     <footer>
-      <a class="brand" href="#top"><img src="icon.svg" alt="" />FlustWave</a
-      ><a href="https://github.com/flustwave-app/flustwave">GitHub ↗</a>
+      <a class="brand" href="#top"><img src="icon.svg" alt="" />FlustWave</a>
+      <div class="social">
+        <a
+          class="telegram"
+          href="https://t.me/flustwave_app"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Telegram"
+          ><svg
+            viewBox="0 0 24 24"
+            width="19"
+            height="19"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d="M21.7 3.1c-.4-.3-1-.2-1.8.1L2.7 9.9c-1.5.6-1.5 1.4-.2 1.8l4.4 1.4L17.5 6.6c.5-.3.8 0 .4.4l-8.6 7.8-.3 4.4c.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.9.5 1.5.2 1.8-.9L22 4.8c.2-.9.1-1.4-.3-1.7Z"
+            /></svg
+          ><span>Telegram</span></a
+        ><a href="https://github.com/flustwave-app/flustwave">GitHub ↗</a>
+      </div>
     </footer>
     <dialog><button data-en="Close ×">Закрыть ×</button><img alt="" /></dialog>
     <script>

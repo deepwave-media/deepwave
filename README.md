@@ -8,6 +8,7 @@
 **Личная медиатека для Windows, iPhone и браузера**
 
 [![Latest release](https://img.shields.io/github/v/release/flustwave-app/flustwave?label=release&color=bdaaff&style=flat-square)](https://github.com/flustwave-app/flustwave/releases/latest)
+[![Telegram](https://img.shields.io/badge/Telegram-flustwave__app-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/flustwave_app)
 ![Platform](https://img.shields.io/badge/Windows-x64-8273da?style=flat-square)
 ![Interface](https://img.shields.io/badge/UI-RU%20%2F%20EN-534888?style=flat-square)
 
@@ -22,6 +23,8 @@
 
 ## English
 
+Follow [FlustWave on Telegram](https://t.me/flustwave_app) for news and release announcements.
+
 Keep track of films, TV shows and anime on your PC. Mark what you're watching, rate finished titles and roll the dice to choose something from **Later**.
 
 - **Local library.** Browse your collection offline without an account. Export your entries and covers as a ZIP backup.
@@ -35,6 +38,8 @@ Keep track of films, TV shows and anime on your PC. Mark what you're watching, r
 [Theme settings](themes-en.jpg) · [Random pick](pick-en.jpg)
 
 ## Русский
+
+Новости проекта и анонсы обновлений — в [Telegram-канале FlustWave](https://t.me/flustwave_app).
 
 Соберите фильмы, сериалы и аниме в одной медиатеке. Отмечайте, что смотрите, ставьте оценки и нажимайте на кубик, чтобы выбрать тайтл из списка **«Позже»**.
 
