@@ -2,967 +2,366 @@
 <html lang="ru">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>FlustWave — личная медиатека для Windows, iPhone и браузера</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      DeepWave 3.6.2 — Кинотеатр и медиатека без границ. В стиле металла.
+    </title>
     <meta
       name="description"
-      content="Соберите фильмы, сериалы и аниме в личную коллекцию FlustWave для Windows, iPhone и браузера. Локальное хранение, темы и поиск по TMDB."
+      content="Каталог как в Netflix с TMDB из коробки, поиск раздач, встроенный плеер со звуком AC3/DTS, трекер серий и полная кастомизация для Windows."
     />
-    <link rel="icon" href="icon.svg" />
-    <meta name="theme-color" content="#0d0b15" />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      html {
-        scroll-behavior: smooth;
-        color-scheme: dark;
-        scroll-padding-top: 22px;
-      }
-      body {
-        margin: 0;
-        background: #0d0b15;
-        color: #f7f5ff;
-        font:
-          16px/1.55 "Segoe UI",
-          Arial,
-          sans-serif;
-        --muted: #bbb6cf;
-        --edge: #ffffff1c;
-        --lav: #c5b2ff;
-      }
-      button,
-      a {
-        color: inherit;
-        font: inherit;
-        text-decoration: none;
-        cursor: pointer;
-      }
-      button {
-        border: none;
-        background: none;
-        padding: 0;
-      }
-      button:hover,
-      a:hover {
-        color: var(--lav);
-      }
-      :focus-visible {
-        outline: 3px solid #a09afa;
-        outline-offset: 4px;
-      }
-      header,
-      footer,
-      .row,
-      nav,
-      .brand,
-      .lang,
-      .cta,
-      .tabs {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-      header,
-      footer,
-      section {
-        width: min(1120px, 91%);
-        margin: auto;
-      }
-      header,
-      footer {
-        height: 84px;
-        justify-content: space-between;
-      }
-      header {
-        position: relative;
-        z-index: 2;
-      }
-      nav {
-        gap: 34px;
-        color: var(--muted);
-        font-size: 15px;
-      }
-      .brand {
-        gap: 8px;
-        font-weight: 750;
-        font-size: 23px;
-        letter-spacing: -0.9px;
-      }
-      .brand img {
-        width: 42px;
-        margin-left: -4px;
-      }
-      .lang {
-        padding: 4px;
-        border: 1px solid var(--edge);
-        border-radius: 12px;
-        background: #171420;
-        font-size: 13px;
-        font-weight: 600;
-      }
-      .lang button {
-        padding: 4px 10px;
-        border-radius: 8px;
-        color: var(--muted);
-      }
-      .lang [aria-pressed="true"] {
-        background: #3c3256;
-        color: white;
-      }
-      .hero {
-        position: relative;
-        text-align: center;
-        isolation: isolate;
-        padding: 67px 0 52px;
-      }
-      .sky {
-        position: absolute;
-        z-index: -1;
-        top: -84px;
-        width: 100%;
-        height: 850px;
-        mask-image: linear-gradient(black 75%, transparent);
-        overflow: hidden;
-        background:
-          radial-gradient(ellipse 63% 66% at 50% 64%, #55269e88, transparent),
-          linear-gradient(#0d0b15, #150f28 67%, transparent);
-      }
-      #wave {
-        width: 100%;
-        position: absolute;
-        left: 0;
-        top: 35px;
-        height: 610px;
-      }
-      .hero h1 {
-        font-size: clamp(48px, 5.45vw, 82px);
-        line-height: 1.05;
-        letter-spacing: -0.057em;
-        margin: 0 auto 23px;
-        font-weight: 750;
-      }
-      .hero h1 span {
-        display: block;
-        background: linear-gradient(
-          105deg,
-          #b7a8ff 25%,
-          #c08bff 53%,
-          #ffb1db 80%
-        );
-        background-clip: text;
-        color: transparent;
-      }
-      .lead {
-        font-size: clamp(17px, 1.45vw, 21px);
-        color: #c6bfd8;
-        max-width: 615px;
-        width: 91%;
-        margin: 0 auto 30px;
-        text-wrap: balance;
-      }
-
-      .actions {
-        display: flex;
-        gap: 14px;
-        justify-content: center;
-        align-items: stretch;
-      }
-      .actions .cta {
-        margin: 0;
-      }
-      .cta.web {
-        background: #251d3ce6;
-        box-shadow: inset 0 0 0 1px #ba9aff94;
-        color: #eee7ff;
-      }
-      .cta.web:hover {
-        background: #382859;
-        color: white;
-      }
-      .cta.web svg {
-        color: var(--lav);
-      }
-      @media (max-width: 740px) {
-        .actions {
-          flex-direction: column;
-          width: min(92%, 340px);
-          margin: auto;
-          gap: 10px;
-        }
-        .actions .cta {
-          width: 100%;
-          padding: 14px 9px;
-          font-size: clamp(14px, 4vw, 16px);
-          gap: 8px;
-        }
-      }
-      .features article:last-child {
-        grid-column: 1/-1;
-        background: linear-gradient(115deg, #2a2044, #191429);
-        display: grid;
-        grid-template-columns: auto 1fr;
-        align-items: center;
-        column-gap: 14px;
-      }
-      .features article:last-child h3 {
-        margin: 0;
-      }
-      .features article:last-child p {
-        grid-column: 1/-1;
-        margin-top: 12px;
-      }
-      .features a {
-        color: var(--lav);
-        text-decoration: underline;
-        text-underline-offset: 3px;
-      }
-      .cta {
-        width: fit-content;
-        margin: auto;
-        padding: 16px 25px;
-        gap: 12px;
-        color: #1b1230;
-        background: linear-gradient(113deg, #ded4ff, #b598ff);
-        border-radius: 15px;
-        box-shadow:
-          0 7px 35px #8a55fb36,
-          inset 0 1px 1px #ffffff92;
-        font-weight: 650;
-        font-size: 17px;
-        transition: 0.2s;
-      }
-      .cta:hover {
-        color: #160d28;
-        transform: translateY(-2px);
-        filter: brightness(1.08);
-      }
-      .row {
-        gap: 13px;
-        color: var(--muted);
-        font-size: 14px;
-        margin: 15px 0 43px;
-        flex-wrap: wrap;
-      }
-      .row a {
-        border-bottom: 1px solid #ffffff40;
-      }
-      .row a:before {
-        content: "";
-        display: inline-block;
-      }
-      .row span:after {
-        content: "";
-        display: inline-block;
-        margin-left: 13px;
-        height: 12px;
-        width: 1px;
-        background: #ffffff3b;
-      }
-      figure {
-        width: min(1060px, 90%);
-        margin: auto;
-        position: relative;
-      }
-      .screen {
-        width: 100%;
-        display: block;
-        overflow: hidden;
-        border-radius: 22px;
-        padding: 7px;
-        border: 1px solid #dac4ff50;
-        background: linear-gradient(150deg, #b080ff42, #ffffff08);
-        box-shadow:
-          0 30px 85px #09041199,
-          0 -12px 75px #8f5bff20;
-      }
-      .screen img {
-        width: 100%;
-        display: block;
-        border-radius: 15px;
-      }
-      .tabs {
-        margin: 24px auto 0;
-        gap: 6px;
-      }
-      .tabs button {
-        color: var(--muted);
-        padding: 8px 17px;
-        border-radius: 30px;
-        font-size: 15px;
-      }
-      .tabs button[aria-pressed="true"] {
-        background: #2e2345;
-        color: #dfd1ff;
-        box-shadow: inset 0 0 0 1px #b795ff44;
-      }
-      .tabs button:hover {
-        color: white;
-      }
-      section {
-        padding: 65px 0;
-      }
-      h2 {
-        font-size: clamp(32px, 4vw, 52px);
-        line-height: 1.1;
-        letter-spacing: -0.047em;
-        margin: 0 0 38px;
-        text-align: center;
-      }
-      .features {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-      article {
-        border: 1px solid var(--edge);
-        padding: 29px;
-        background: linear-gradient(145deg, #1f1930, #151220);
-        border-radius: 22px;
-      }
-      article svg {
-        width: 29px;
-        color: var(--lav);
-        height: 29px;
-      }
-      h3 {
-        margin: 20px 0 9px;
-        font-size: 21px;
-        letter-spacing: -0.025em;
-      }
-      article p,
-      details p {
-        margin: 0;
-        color: var(--muted);
-      }
-      #faq {
-        max-width: 820px;
-        padding-bottom: 100px;
-      }
-      details {
-        border-bottom: 1px solid var(--edge);
-      }
-      summary {
-        font-size: 18px;
-        font-weight: 600;
-        display: flex;
-        justify-content: space-between;
-        gap: 15px;
-        padding: 20px 0;
-        cursor: pointer;
-        list-style: none;
-      }
-      summary::-webkit-details-marker {
-        display: none;
-      }
-      summary:after {
-        content: "+";
-        color: var(--lav);
-        font-size: 24px;
-        line-height: 1.1;
-      }
-      details[open] summary:after {
-        transform: rotate(45deg);
-      }
-      details p {
-        padding: 0 0 22px;
-      }
-      details a {
-        color: var(--lav);
-        text-decoration: underline;
-      }
-      footer {
-        border-top: 1px solid var(--edge);
-        height: 105px;
-      }
-      .telegram,
-      .social {
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .telegram svg {
-        color: var(--lav);
-      }
-      .social {
-        gap: 22px;
-      }
-      @media (min-width: 661px) and (max-width: 790px) {
-        header .telegram span {
-          display: none;
-        }
-        header .telegram {
-          padding: 8px;
-        }
-      }
-      @media (max-width: 660px) {
-        header nav {
-          margin-left: auto;
-          margin-right: 10px;
-          display: flex;
-        }
-        header nav > a:not(.telegram),
-        header .telegram span {
-          display: none;
-        }
-        header .telegram {
-          justify-content: center;
-          width: 42px;
-          height: 42px;
-          border-radius: 12px;
-          background: #211b32;
-          border: 1px solid var(--edge);
-        }
-      }
-      @media (max-width: 470px) {
-        body footer {
-          flex-direction: column;
-          justify-content: center;
-          gap: 9px;
-          height: 130px;
-        }
-      }
-      .social {
-        color: var(--muted);
-      }
-      dialog {
-        width: min(98vw, 1440px);
-        max-width: 98vw;
-        padding: 0;
-        border: 1px solid var(--edge);
-        border-radius: 12px;
-        background: #171320;
-      }
-      dialog::backdrop {
-        background: #070411ed;
-      }
-      dialog img {
-        width: 100%;
-        max-height: 85vh;
-        object-fit: contain;
-        display: block;
-      }
-      dialog button {
-        display: block;
-        margin: 8px 18px 8px auto;
-        color: var(--lav);
-      }
-      @media (max-width: 850px) {
-        .features {
-          grid-template-columns: 1fr 1fr;
-        }
-        nav {
-          gap: 16px;
-        }
-        .hero {
-          padding: 48px 0 20px;
-        }
-        #wave {
-          opacity: 0.65;
-        }
-      }
-      @media (max-width: 660px) {
-        header {
-          height: 68px;
-        }
-
-        .hero {
-          padding-top: 40px;
-        }
-        .hero h1 {
-          font-size: clamp(32px, 9vw, 52px);
-          margin-bottom: 20px;
-        }
-        .lead {
-          font-size: 16px;
-          max-width: 380px;
-        }
-        .cta {
-          font-size: 16px;
-          padding: 14px 18px;
-        }
-        .row {
-          font-size: 12px;
-          gap: 8px;
-          margin: 14px 0 34px;
-        }
-        .row span:after {
-          margin-left: 8px;
-        }
-        .features {
-          grid-template-columns: 1fr;
-          gap: 12px;
-        }
-        article {
-          padding: 22px;
-        }
-        h3 {
-          margin: 10px 0 6px;
-        }
-        section {
-          padding: 38px 0;
-        }
-        h2 {
-          margin-bottom: 25px;
-        }
-        figure {
-          width: 94%;
-        }
-        .screen {
-          padding: 4px;
-          border-radius: 13px;
-        }
-        .screen img {
-          border-radius: 9px;
-        }
-        .tabs {
-          gap: 0;
-          margin-top: 15px;
-        }
-        .tabs button {
-          padding: 8px 10px;
-          font-size: 13px;
-        }
-        .brand {
-          font-size: 21px;
-        }
-        #wave {
-          height: 465px;
-          top: 85px;
-        }
-        .sky {
-          height: 620px;
-        }
-        summary {
-          font-size: 16px;
-        }
-        #faq {
-          padding-bottom: 50px;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-        .cta {
-          transition: none;
-        }
-      }
-    </style>
+    <meta name="theme-color" content="#090A0C" />
+    <meta property="og:title" content="DeepWave 3.6.2 · Windows x64" />
+    <meta
+      property="og:description"
+      content="Кинотеатр и медиатека без границ. В стиле металла."
+    />
+    <link rel="icon" href="wave.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
   </head>
   <body id="top">
     <header>
-      <a class="brand" href="#top"><img src="icon.svg" alt="" />FlustWave</a>
-      <nav>
-        <a href="#screens" data-en="Screenshots">Скриншоты</a
-        ><a href="#features" data-en="Features">Возможности</a
-        ><a href="#faq">FAQ</a>
-        <a
-          class="telegram"
-          href="https://t.me/flustwave_app"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Telegram"
-          ><svg
-            viewBox="0 0 24 24"
-            width="19"
-            height="19"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M21.7 3.1c-.4-.3-1-.2-1.8.1L2.7 9.9c-1.5.6-1.5 1.4-.2 1.8l4.4 1.4L17.5 6.6c.5-.3.8 0 .4.4l-8.6 7.8-.3 4.4c.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.9.5 1.5.2 1.8-.9L22 4.8c.2-.9.1-1.4-.3-1.7Z"
-            /></svg
-          ><span>Telegram</span></a
-        >
-      </nav>
-      <div class="lang">
-        <button aria-pressed="true" lang="ru">RU</button
-        ><button aria-pressed="false" lang="en">EN</button>
+      <div class="wrap bar">
+        <a href="#top"
+          ><img width="169" height="34" src="icon.svg" alt="DeepWave"
+        /></a>
+        <nav>
+          <a href="#screens"
+            ><span lang="ru">Интерфейс</span><span lang="en">Interface</span></a
+          ><a href="#features"
+            ><span lang="ru">Возможности</span
+            ><span lang="en">Features</span></a
+          ><a href="#faq">FAQ</a>
+        </nav>
+        <div class="links">
+          <a aria-label="Telegram" href="https://t.me/flustwave_app"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 11L22 3l-4 18-8-6 7-7-10 6z" /></svg></a
+          ><a
+            aria-label="GitHub"
+            href="https://github.com/deepwave-media/deepwave"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M9 22v-3c-4 1-4-2-6-2m12 5v-4q0-1-1-2c4-.5 7-2 7-7 0-1-.4-2-1.5-3.3.3-1 .3-2.4 0-3.7-1 0-3 1-4 1.7a14 14 0 0 0-7 0C7 3 6 2 4.5 2c-.4 1.3-.4 2.7 0 3.7C3.4 7 3 8 3 9c0 5 3 6.5 7 7q-1 1-1 2v1"
+              /></svg
+          ></a>
+          <div class="langs">
+            <button data-lang="ru" aria-pressed="true">RU</button
+            ><button data-lang="en" aria-pressed="false">EN</button>
+          </div>
+        </div>
       </div>
     </header>
     <main>
-      <div class="hero">
-        <div class="sky">
-          <svg
-            id="wave"
-            aria-hidden="true"
-            viewBox="0 0 1440 620"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <linearGradient id="w">
-                <stop stop-color="#7171ff" />
-                <stop offset=".34" stop-color="#995dff" stop-opacity=".05" />
-                <stop offset=".63" stop-color="#aa74ff" stop-opacity=".05" />
-                <stop offset="1" stop-color="#ee79fa" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
-        <h1>
-          <b data-en="Your library.">Ваша медиатека.</b
-          ><span data-en="Your style.">В вашем стиле.</span>
-        </h1>
-        <p
-          class="lead"
-          data-en="Keep films, series and anime in one place. Track what you watch and pick what’s next. No sign-up required."
-        >
-          Фильмы, сериалы и аниме в одном месте. Отмечайте просмотренное и
-          выбирайте, что посмотреть дальше. Без регистрации.
-        </p>
-        <div class="actions">
-          <a
-            class="cta"
-            id="download"
-            href="https://github.com/flustwave-app/flustwave/releases/latest"
-            ><svg
-              width="20"
-              height="20"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              aria-hidden="true"
+      <section class="hero">
+        <div class="wrap">
+          <div class="version">v3.6.2 · Windows x64</div>
+          <h1>
+            <span lang="ru"
+              >Кинотеатр и медиатека <br />без границ.
+              <em>В стиле металла.</em></span
+            ><span lang="en"
+              >Cinema &amp; Media Library <br />Without Limits.
+              <em>Forged in Metal.</em></span
             >
-              <path
-                d="M0 3l8-1v7H0zm10-1.3L20 0v9H10zM0 11h8v7l-8-1zm10 0h10v9l-10-1.7z"
-              /></svg
-            ><span>Скачать для Windows (.exe)</span></a
-          >
-
-          <a
-            class="cta web"
-            href="https://flustwave-source.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg
-              width="21"
-              height="21"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              aria-hidden="true"
+          </h1>
+          <p>
+            <span lang="ru"
+              >Каталог как в Netflix с TMDB из коробки, поиск раздач, встроенный
+              плеер со звуком AC3/DTS, трекер серий и полная кастомизация для
+              Windows.</span
+            ><span lang="en"
+              >A Netflix-style catalog with TMDB built in, torrent search, a
+              player with AC3/DTS audio, episode tracking and full customization
+              for Windows.</span
             >
-              <rect x="5" y="2" width="14" height="20" rx="3" />
-              <path d="M10 5h4M11 19h2" />
-            </svg>
-            <span data-en="Web App / iPhone (PWA)"
-              >Веб-версия / iPhone (PWA)</span
-            ></a
+          </p>
+          <div class="actions">
+            <a
+              class="download"
+              href="https://github.com/deepwave-media/deepwave/releases/latest"
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M3 5l8-1v7H3zm10-1 8-1v8h-8zM3 13h8v7l-8-1zm10 0h8v8l-8-1z"
+                /></svg
+              ><span lang="ru">Скачать для Windows (.exe)</span
+              ><span lang="en">Download for Windows (.exe)</span></a
+            ><a href="#features"
+              ><span lang="ru">Смотреть возможности</span
+              ><span lang="en">Explore features</span
+              ><svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 4v16m-7-7 7 7 7-7" /></svg
+            ></a>
+          </div>
+          <a class="all" href="https://github.com/deepwave-media/deepwave"
+            ><span lang="ru">Все релизы</span
+            ><span lang="en">All releases</span> ↗</a
           >
         </div>
-        <div class="row">
-          <span id="version" aria-live="polite">Windows x64</span
-          ><a
-            href="https://github.com/flustwave-app/flustwave/releases"
-            data-en="All releases ↗"
-            >Все релизы ↗</a
-          >
-        </div>
-        <figure id="screens">
-          <button class="screen">
-            <img
-              id="preview"
-              src="library-ru.jpg"
-              alt="Медиатека FlustWave"
-              fetchpriority="high"
-            />
-          </button>
-          <figcaption class="tabs">
-            <button aria-pressed="true" data-en="Library">Медиатека</button
-            ><button aria-pressed="false" data-en="Themes">Оформление</button
-            ><button aria-pressed="false" data-en="Random pick">
-              Случайный выбор
-            </button>
-          </figcaption>
-        </figure>
-      </div>
-      <section id="features">
-        <h2 data-en="Inside FlustWave">Возможности FlustWave</h2>
-        <div class="features"></div>
       </section>
-      <section id="faq">
-        <h2 data-en="Frequently asked questions">Частые вопросы</h2>
+      <section id="screens" class="wrap">
+        <div class="tabs">
+          <button data-screen="catalog" aria-pressed="true">
+            <span lang="ru">Каталог</span><span lang="en">Catalog</span></button
+          ><button data-screen="player" aria-pressed="false">
+            <span lang="ru">Встроенный плеер</span
+            ><span lang="en">Built-in player</span></button
+          ><button data-screen="library" aria-pressed="false">
+            <span lang="ru">Медиатека</span
+            ><span lang="en">Library</span></button
+          ><button data-screen="themes" aria-pressed="false">
+            <span lang="ru">Оформление</span><span lang="en">Appearance</span>
+          </button>
+        </div>
+        <a class="frame" href="catalog-ru.jpg" target="_blank" rel="noopener"
+          ><img
+            src="catalog-ru.jpg"
+            width="1360"
+            height="810"
+            alt="DeepWave — Каталог"
+        /></a>
+      </section>
+      <section id="features" class="wrap">
+        <h2>
+          <span lang="ru">Возможности DeepWave</span
+          ><span lang="en">DeepWave features</span>
+        </h2>
+        <div class="grid">
+          <article>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 4h18v16H3zM3 9h18M9 9v11M7 4l3 5m3-5 3 5" /></svg
+              ><small>01</small>
+            </div>
+            <h3>
+              <span lang="ru">Каталог «из коробки»</span
+              ><span lang="en">Catalog out of the box</span>
+            </h3>
+            <p>
+              <span lang="ru"
+                >Фильмы, сериалы и аниме из TMDB доступны без настройки ключей.
+                DeepWave распознаёт аниме, показывает слоганы и исправляет
+                ослышки при голосовом поиске.</span
+              ><span lang="en"
+                >Browse TMDB movies, series and anime without setting up an API
+                key. DeepWave detects anime, displays taglines and corrects
+                misheard voice searches.</span
+              >
+            </p>
+          </article>
+          <article>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M8 8a6 6 0 0 0 0 8m8 0a6 6 0 0 0 0-8M5 5a10 10 0 0 0 0 14m14 0a10 10 0 0 0 0-14M11 10l3 2-3 2z"
+                /></svg
+              ><small>02</small>
+            </div>
+            <h3>
+              <span lang="ru">Потоковый просмотр и TorrServer</span
+              ><span lang="en">Streaming with TorrServer</span>
+            </h3>
+            <p>
+              <span lang="ru"
+                >Ищите раздачи через JacRed и отбирайте их по качеству и
+                озвучке. Начните просмотр через встроенный локальный движок или
+                подключите свой TorrServer.</span
+              ><span lang="en"
+                >Search JacRed and filter results by quality and audio language
+                or dub. Stream with the built-in local engine or connect your
+                own TorrServer.</span
+              >
+            </p>
+          </article>
+          <article>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M2 4h20v16H2zM10 8l6 4-6 4z" /></svg
+              ><small>03</small>
+            </div>
+            <h3>
+              <span lang="ru">Мощный встроенный плеер</span
+              ><span lang="en">Built-in player</span>
+            </h3>
+            <p>
+              <span lang="ru"
+                >Смотрите MKV с AC3/DTS, усиливайте громкость до 200%, выбирайте
+                дорожки и субтитры. Переключайте серии в боковом списке,
+                включайте «картинку в картинке» или фоновый режим.</span
+              ><span lang="en"
+                >Play MKV with AC3/DTS audio, boost volume to 200% and select
+                audio tracks and subtitles. Switch episodes in the sidebar, use
+                picture-in-picture or keep playing in the background.</span
+              >
+            </p>
+          </article>
+          <article>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M3 4v16m5-16v16m5-16v16m3-15 5 14" /></svg
+              ><small>04</small>
+            </div>
+            <h3>
+              <span lang="ru">Умная медиатека и трекер серий</span
+              ><span lang="en">Library and episode tracker</span>
+            </h3>
+            <p>
+              <span lang="ru"
+                >Сортируйте тайтлы по статусу и возвращайтесь к ним через
+                историю просмотров. Рядом с S01 · E05 нажмите +1, чтобы отметить
+                серию. Сезон сменится автоматически.</span
+              ><span lang="en"
+                >Browse titles by watch status or revisit your watch history.
+                Press +1 next to S01 · E05 to mark an episode watched. The
+                tracker moves to the next season automatically.</span
+              >
+            </p>
+          </article>
+          <article>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"
+                /></svg
+              ><small>05</small>
+            </div>
+            <h3>
+              <span lang="ru">Атмосфера подземелья и живые темы</span
+              ><span lang="en">Underground style and live themes</span>
+            </h3>
+            <p>
+              <span lang="ru"
+                >Запускайте DeepWave на весь экран без рамок. Выберите металл,
+                карбон, кожу, трайбл или живой космос с кометами. Добавьте свои
+                обои и настройте скринсейвер.</span
+              ><span lang="en"
+                >Launch in frameless full screen. Choose metal, carbon fiber,
+                leather, tribal patterns or an animated starfield with comets.
+                Add your own wallpaper and set up a screensaver.</span
+              >
+            </p>
+          </article>
+          <article>
+            <div>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path
+                  d="M14 21v-2a6 5 0 0 0-12 0v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M20 16V5l3-1M20 16a2 2 0 1 1-4 0 2 2 0 1 1 4 0"
+                /></svg
+              ><small>06</small>
+            </div>
+            <h3>
+              <span lang="ru">Профили, языки и медиавиджет</span
+              ><span lang="en">Profiles, languages and media controls</span>
+            </h3>
+            <p>
+              <span lang="ru"
+                >Создайте локальный профиль для каждого в семье и выберите один
+                из шести языков. Управляйте музыкой Windows из виджета. При
+                запуске фильма музыка автоматически встанет на паузу.</span
+              ><span lang="en"
+                >Set up local profiles for the whole family and choose from six
+                interface languages. Control Windows music from the widget.
+                Music pauses automatically when a movie starts.</span
+              >
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="faq" class="wrap">
+        <h2>
+          <span lang="ru">Частые вопросы</span
+          ><span lang="en">Frequently asked questions</span>
+        </h2>
+        <details>
+          <summary>
+            <span lang="ru">Нужен ли свой ключ TMDB?</span
+            ><span lang="en">Do I need a TMDB API key?</span>
+          </summary>
+          <p>
+            <span lang="ru"
+              >Нет. Откройте каталог при подключении к интернету. Ключ для
+              загрузки подборок, описаний и обложек уже настроен.</span
+            ><span lang="en"
+              >No. Connect to the internet and open the catalog. Access to TMDB
+              collections, descriptions and posters is already configured.</span
+            >
+          </p>
+        </details>
+        <details>
+          <summary>
+            <span lang="ru">Как смотреть через TorrServer?</span
+            ><span lang="en">How do I stream with TorrServer?</span>
+          </summary>
+          <p>
+            <span lang="ru"
+              >Откройте тайтл, нажмите «Смотреть» и выберите раздачу и файл.
+              Встроенный движок работает на вашем ПК. Если у вас уже есть
+              TorrServer, укажите его адрес в настройках подключения.</span
+            ><span lang="en"
+              >Open a title, select Watch, then pick a torrent and file. The
+              built-in engine runs on your PC. To use an existing TorrServer,
+              enter its address in connection settings.</span
+            >
+          </p>
+        </details>
+        <details>
+          <summary>
+            <span lang="ru">Поддерживаются ли MKV и многоканальный звук?</span
+            ><span lang="en"
+              >Can I play MKV files with multichannel audio?</span
+            >
+          </summary>
+          <p>
+            <span lang="ru"
+              >Да, плеер читает MKV и звуковые дорожки AC3 и DTS. Выберите
+              нужную дорожку в плеере. Число каналов на выходе зависит от
+              устройства и настроек звука Windows.</span
+            ><span lang="en"
+              >Yes. The player supports MKV files with AC3 and DTS tracks.
+              Select the track in the player. The number of output channels
+              depends on your device and Windows audio settings.</span
+            >
+          </p>
+        </details>
+        <details>
+          <summary>
+            <span lang="ru">Как перенести медиатеку на другой ПК?</span
+            ><span lang="en">How do I move my library to another PC?</span>
+          </summary>
+          <p>
+            <span lang="ru"
+              >В настройках откройте «Данные» и нажмите «Сохранить ZIP».
+              Перенесите архив с записями и обложками на новый ПК и выберите
+              «Открыть ZIP». Добавятся только отсутствующие записи.</span
+            ><span lang="en"
+              >Open Settings → Data and save a ZIP archive. Copy it to the new
+              PC and open the ZIP in the same section. The archive includes
+              entries and covers. Only missing entries are added.</span
+            >
+          </p>
+        </details>
       </section>
     </main>
     <footer>
-      <a class="brand" href="#top"><img src="icon.svg" alt="" />FlustWave</a>
-      <div class="social">
-        <a
-          class="telegram"
-          href="https://t.me/flustwave_app"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Telegram"
-          ><svg
-            viewBox="0 0 24 24"
-            width="19"
-            height="19"
-            fill="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              d="M21.7 3.1c-.4-.3-1-.2-1.8.1L2.7 9.9c-1.5.6-1.5 1.4-.2 1.8l4.4 1.4L17.5 6.6c.5-.3.8 0 .4.4l-8.6 7.8-.3 4.4c.5 0 .7-.2 1-.5l2.2-2.1 4.6 3.4c.9.5 1.5.2 1.8-.9L22 4.8c.2-.9.1-1.4-.3-1.7Z"
-            /></svg
-          ><span>Telegram</span></a
-        ><a href="https://github.com/flustwave-app/flustwave">GitHub ↗</a>
+      <div class="bar wrap">
+        <a href="#top"
+          ><img width="169" height="34" src="icon.svg" alt="DeepWave"
+        /></a>
+        <div class="links">
+          <a aria-label="Telegram" href="https://t.me/flustwave_app"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M2 11L22 3l-4 18-8-6 7-7-10 6z" /></svg></a
+          ><a
+            aria-label="GitHub"
+            href="https://github.com/deepwave-media/deepwave"
+            ><svg aria-hidden="true" viewBox="0 0 24 24">
+              <path
+                d="M9 22v-3c-4 1-4-2-6-2m12 5v-4q0-1-1-2c4-.5 7-2 7-7 0-1-.4-2-1.5-3.3.3-1 .3-2.4 0-3.7-1 0-3 1-4 1.7a14 14 0 0 0-7 0C7 3 6 2 4.5 2c-.4 1.3-.4 2.7 0 3.7C3.4 7 3 8 3 9c0 5 3 6.5 7 7q-1 1-1 2v1"
+              /></svg
+          ></a>
+        </div>
       </div>
     </footer>
-    <dialog><button data-en="Close ×">Закрыть ×</button><img alt="" /></dialog>
-    <script>
-      const $ = (s) => document.querySelector(s),
-        all = (s) => [...document.querySelectorAll(s)];
-      let lang = "ru",
-        slide = 0,
-        asset,
-        failed = false;
-      for (let i = 0; i < 42; i++)
-        $("#wave").insertAdjacentHTML(
-          "beforeend",
-          '<path fill="none" stroke="url(#w)" opacity=".44" d="M-10 ' +
-            (201 + i * 5) +
-            " C285 " +
-            (280 - i * 6) +
-            " 279 " +
-            (565 + i * 3) +
-            " 720 510 S1155 " +
-            (80 + i * 10) +
-            " 1450 " +
-            (292 - i * 4) +
-            '"/>',
-        );
-      const webLink = (label) =>
-        '<a href="https://flustwave-source.vercel.app" target="_blank" rel="noopener noreferrer">' +
-        label +
-        "</a>";
-      const features = [
-        [
-          "M3 5q9-5 18 0v14q-9 5-18 0zM3 5q9 6 18 0M3 12q9 6 18 0",
-          "Коллекция на вашем ПК",
-          "Your library stays local",
-          "Записи и обложки хранятся на компьютере. Открывайте медиатеку без интернета и регистрации.",
-          "Titles and covers are saved on your computer. Browse offline without creating an account.",
-        ],
-        [
-          "M3 12a9 9 0 1 1 18 0q0 4-5 4h-2q-2 0-1 3t-3 2a9 9 0 0 1-7-9M7 11h.6M10 7h.6M15 8h.6M17 12h.6",
-          "Свои градиенты",
-          "Custom gradients",
-          "Смешивайте до пяти цветов, меняйте угол градиента и сохраняйте любимые сочетания в пресетах.",
-          "Blend up to five colors, adjust the angle and save your favorite combinations as presets.",
-        ],
-        [
-          "M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6",
-          "Поиск по TMDB",
-          "TMDB search",
-          "Введите название и выберите фильм или сериал. FlustWave подставит обложку, тип и рейтинг. Для поиска нужен ключ TMDB.",
-          "Search by title and select a movie or series to fill in its cover, type and rating. Requires a TMDB key.",
-        ],
-        [
-          "M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2",
-          "Автоснимки",
-          "Automatic snapshots",
-          "Задайте расписание и число снимков. Если удалите запись по ошибке, сможете восстановить предыдущий список.",
-          "Choose how often to take snapshots and how many to keep. Restore a previous list after an accidental deletion.",
-        ],
-        [
-          "M3 6q0-3 3-3h12q3 0 3 3v12q0 3-3 3H6q-3 0-3-3zM7 7h.5M12 12h.5M17 17h.5",
-          "Что посмотреть?",
-          "What’s next?",
-          "Нажмите на кубик и получите случайный тайтл из «Позже». Начните просмотр одним кликом.",
-          "Roll the dice to pick a title from Later, then mark it as Watching in one click.",
-        ],
-        [
-          "M20 10a8 8 0 0 0-14-4L3 9m0-6v6h6M4 14a8 8 0 0 0 14 4l3-3m0 6v-6h-6",
-          "Автообновления",
-          "App updates",
-          "При запуске приложение проверит, есть ли новая версия. Вы сами решаете, когда скачать её и перезапустить FlustWave.",
-          "FlustWave checks for updates at startup. You decide when to download and restart.",
-        ],
-        [
-          "M8 2h8q3 0 3 3v14q0 3-3 3H8q-3 0-3-3V5q0-3 3-3M10 5h4M11 19h2",
-          "FlustWave на iPhone",
-          "FlustWave on iPhone",
-          "Откройте " +
-            webLink("веб-версию") +
-            " в Safari и выберите «Поделиться» → «На экран Домой». Чтобы перенести коллекцию, сохраните ZIP на ПК и импортируйте его в приложении на iPhone через «Настройки» → «Данные».",
-          "Open the " +
-            webLink("web app") +
-            " in Safari and choose Share → Add to Home Screen. To bring your collection over, save a ZIP on your PC, then import it under Settings → Data in the iPhone app.",
-        ],
-      ];
-      const faq = [
-        [
-          "Можно ли смотреть фильмы в FlustWave?",
-          "Can I stream movies in FlustWave?",
-          "Это личный каталог для учёта просмотров. Фильмы и сериалы вы смотрите на привычных площадках.",
-          "FlustWave tracks your viewing history. Keep watching movies and shows on your usual services.",
-        ],
-        [
-          "Как установить FlustWave на Windows?",
-          "How do I install FlustWave on Windows?",
-          "Скачайте установщик .exe для Windows x64, запустите его и выберите папку. На следующем шаге можно создать ярлык на рабочем столе.",
-          "Download the Windows x64 installer, run it and choose a folder. You can add a desktop shortcut on the next screen.",
-        ],
-        [
-          "Почему появляется предупреждение SmartScreen?",
-          "Why might SmartScreen show a warning?",
-          "Установщик не подписан цифровой подписью. Windows может предупредить о неизвестном издателе. Проверьте, что файл скачан со страницы релизов flustwave-app/flustwave. Если сомневаетесь, отмените установку.",
-          "The installer is unsigned. Windows may flag an unknown publisher. Check that the file came from flustwave-app/flustwave on GitHub. If in doubt, cancel installation.",
-        ],
-        [
-          "Как добавить FlustWave на экран Домой iPhone?",
-          "How do I add FlustWave to my iPhone Home Screen?",
-          "Откройте " +
-            webLink("FlustWave") +
-            " в Safari. Нажмите «Поделиться» → «На экран Домой». Если появится переключатель «Открывать как веб-приложение», включите его. Нажмите «Добавить» и запустите FlustWave с экрана Домой.",
-          "Open " +
-            webLink("FlustWave") +
-            " in Safari. Tap Share → Add to Home Screen. If you see Open as Web App, turn it on. Tap Add, then launch FlustWave from the Home Screen.",
-        ],
-        [
-          "Как перенести коллекцию с ПК на iPhone?",
-          "How do I move my collection from PC to iPhone?",
-          "На ПК откройте «Настройки» → «Данные» → «Сохранить ZIP». Перенесите архив в «Файлы» на iPhone, например через iCloud Drive. Откройте FlustWave с экрана Домой и выберите «Настройки» → «Данные» → «Импорт ZIP». Выберите архив, не распаковывая его.",
-          "On your PC, choose Settings → Data → Save ZIP. Transfer the archive to Files on your iPhone, for example via iCloud Drive. Launch FlustWave from the Home Screen and select Settings → Data → Import ZIP. Choose the archive without unzipping it.",
-        ],
-        [
-          "Как перенести свою коллекцию на другой ПК?",
-          "How do I move my library to another PC?",
-          "В разделе «Настройки → Данные» сохраните ZIP с записями и обложками. На другом ПК выберите «Импорт ZIP». Для Кинопоиска и Letterboxd доступен импорт CSV.",
-          "In Settings → Data, save a ZIP with your titles and covers. Select Import ZIP on the other PC. Kinopoisk and Letterboxd lists can be imported from CSV.",
-        ],
-        [
-          "Какие данные уходят в интернет?",
-          "What goes online?",
-          "Проверка обновлений обращается к GitHub. Если подключить TMDB, для поиска и получения обложек в сервис отправляются названия тайтлов.",
-          "Update checks contact GitHub. If you enable TMDB, search and cover requests send titles to that service.",
-        ],
-      ];
-      const pair = (a, b) => (lang === "en" ? b : a);
-      function preview() {
-        all(".tabs button").forEach((b, i) =>
-          b.setAttribute("aria-pressed", i === slide),
-        );
-        $("#preview").src =
-          ["library", "themes", "pick"][slide] + "-" + lang + ".jpg";
-        $("#preview").alt =
-          all(".tabs button")[slide].textContent + " · FlustWave";
-        $(".screen").ariaLabel = pair("Увеличить снимок", "Enlarge screenshot");
-      }
-      function info() {
-        $("#download span").textContent = failed
-          ? pair("Скачать на GitHub", "Download on GitHub")
-          : pair("Скачать для Windows (.exe)", "Download for Windows (.exe)");
-        $("#version").textContent = asset
-          ? asset.v +
-            " · " +
-            (asset.size / 1e6).toLocaleString(lang, {
-              maximumFractionDigits: 1,
-            }) +
-            pair(" МБ", " MB") +
-            " · x64"
-          : failed
-            ? pair("Версия на GitHub", "See GitHub for version")
-            : "Windows x64";
-      }
-      function render() {
-        document.documentElement.lang = lang;
-        document.title = pair(
-          "FlustWave — личная медиатека для Windows, iPhone и браузера",
-          "FlustWave — personal media library for Windows, iPhone and web",
-        );
-        all("[data-en]").forEach((el) => {
-          el.dataset.ru ??= el.textContent;
-          el.textContent = pair(el.dataset.ru, el.dataset.en);
-        });
-        all(".lang button").forEach((b) =>
-          b.setAttribute("aria-pressed", lang === b.lang),
-        );
-        $(".features").innerHTML = features
-          .map(
-            ([path, a, b, c, d]) =>
-              '<article><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="' +
-              path +
-              '"/></svg><h3>' +
-              pair(a, b) +
-              "</h3><p>" +
-              pair(c, d) +
-              "</p></article>",
-          )
-          .join("");
-        all("details").forEach((x) => x.remove());
-        faq.forEach(([a, b, c, d], i) =>
-          $("#faq").insertAdjacentHTML(
-            "beforeend",
-            "<details><summary>" +
-              pair(a, b) +
-              "</summary><p>" +
-              pair(c, d) +
-              (i === 2
-                ? ' <a href="https://learn.microsoft.com/windows/apps/package-and-deploy/smartscreen-reputation">Microsoft Learn ↗</a>'
-                : "") +
-              "</p></details>",
-          ),
-        );
-        preview();
-        info();
-      }
-      try {
-        if (localStorage.lang === "en") lang = "en";
-      } catch {}
-      all(".lang button").forEach(
-        (b) =>
-          (b.onclick = () => {
-            lang = b.lang;
-            render();
-            try {
-              localStorage.lang = lang;
-            } catch {}
-          }),
-      );
-      all(".tabs button").forEach(
-        (b, i) =>
-          (b.onclick = () => {
-            slide = i;
-            preview();
-          }),
-      );
-      const modal = $("dialog");
-      $(".screen").onclick = () => {
-        modal.querySelector("img").src = $("#preview").src;
-        modal.querySelector("img").alt = $("#preview").alt;
-        modal.showModal();
-      };
-      modal.onclick = () => modal.close();
-      render();
-      async function latest() {
-        try {
-          const res = await fetch(
-            "https://api.github.com/repos/flustwave-app/flustwave/releases/latest",
-            { signal: AbortSignal.timeout(8000), cache: "no-store" },
-          );
-          if (!res.ok) throw Error();
-          const r = await res.json(),
-            file = r.assets.find(
-              (x) =>
-                /^FlustWave[-. ]Setup[-. ].*\.exe$/i.test(x.name) && x.size > 0,
-            );
-          if (
-            !file?.browser_download_url.startsWith(
-              "https://github.com/flustwave-app/flustwave/releases/download/",
-            )
-          )
-            throw Error();
-          asset = { v: r.tag_name, size: file.size };
-          $("#download").href = file.browser_download_url;
-        } catch {
-          failed = true;
-        }
-        info();
-      }
-      latest();
-    </script>
   </body>
 </html>

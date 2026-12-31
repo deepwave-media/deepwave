@@ -1,0 +1,417 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  --line: 1px solid #2d323c;
+  --shine: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --silver: #e2e6ec;
+}
+html {
+  background: #090a0c;
+  color: #f5f6f8;
+  font:
+    16px Arial,
+    sans-serif;
+  scroll-padding: 28px;
+}
+html[lang="ru"] span[lang="en"],
+html[lang="en"] span[lang="ru"] {
+  display: none;
+}
+body,
+p,
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+.wrap {
+  width: min(1152px, 91%);
+  margin: auto;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+img,
+svg {
+  display: block;
+}
+header {
+  border-bottom: var(--line);
+}
+.bar,
+.links,
+nav,
+.actions,
+.actions a,
+.tabs,
+.version,
+.langs,
+article div,
+summary {
+  display: flex;
+  align-items: center;
+}
+.bar,
+article div,
+summary {
+  justify-content: space-between;
+}
+.bar {
+  height: 80px;
+}
+nav,
+.links,
+.all {
+  color: #acb3be;
+  font-size: 14px;
+}
+nav {
+  gap: 32px;
+}
+.links {
+  gap: 21px;
+}
+.langs,
+.actions a,
+.frame,
+article,
+details {
+  border: var(--line);
+  background: #111317;
+  box-shadow: var(--shine);
+  border-radius: 6px;
+}
+.langs {
+  padding: 3px;
+}
+.langs button {
+  font: bold 12px Arial;
+  padding: 7px 9px;
+  border-radius: 3px;
+}
+[aria-pressed="true"] {
+  background: #2d323c;
+  color: white;
+}
+a:hover,
+button:hover,
+summary:hover {
+  color: white;
+}
+.hero {
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  padding: 76px 0 55px;
+}
+.hero:before,
+.hero:after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: min(27%, 490px);
+  background: url(tribal.svg) left center/100% 100% no-repeat;
+  z-index: -1;
+}
+.hero:after {
+  left: auto;
+  right: 0;
+  transform: scaleX(-1);
+}
+.version,
+.actions,
+.actions a,
+.tabs {
+  justify-content: center;
+  gap: 12px;
+}
+.version,
+small {
+  font:
+    600 13px Consolas,
+    monospace;
+  letter-spacing: 1px;
+  color: #bbc2ce;
+}
+.version:after,
+.version:before {
+  content: "";
+  width: 38px;
+  height: 1px;
+  background: #575e68;
+}
+h1,
+h2,
+h3 {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+h1 {
+  font-size: clamp(40px, 4.65vw, 73px);
+  line-height: 1.06;
+  letter-spacing: -0.056em;
+  margin: 24px 0;
+}
+em {
+  color: #a3aab5;
+  font-style: normal;
+}
+p {
+  color: #afb5bf;
+  line-height: 1.62;
+}
+.hero p {
+  max-width: 720px;
+  margin: auto;
+  font-size: 18px;
+  text-wrap: balance;
+}
+.actions {
+  margin: 32px auto 17px;
+}
+.actions a {
+  font-size: 15px;
+  font-weight: bold;
+  padding: 0 23px;
+  height: 54px;
+  background: #181b20;
+}
+.actions .download {
+  background: var(--silver);
+  color: #090a0c;
+  border-color: transparent;
+}
+.download svg {
+  fill: currentColor;
+  stroke: none;
+}
+.actions a:hover {
+  border-color: #88909c;
+}
+.download:hover {
+  background: white;
+}
+.all {
+  font-size: 13px;
+}
+.tabs {
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.tabs button {
+  padding: 11px 18px;
+  font-size: 15px;
+  color: #aab0bb;
+  border: 1px solid transparent;
+  border-radius: 5px;
+}
+.tabs button:hover,
+.tabs button[aria-pressed="true"] {
+  background: #181b20;
+  color: white;
+  border-color: #414855;
+  box-shadow: var(--shine);
+}
+.frame {
+  display: block;
+  padding: 9px;
+  box-shadow:
+    var(--shine),
+    0 18px 46px #0009;
+  cursor: zoom-in;
+}
+.frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 3px;
+}
+#features,
+#faq {
+  margin-top: 104px;
+}
+h2 {
+  font-size: clamp(30px, 3.3vw, 48px);
+  letter-spacing: -0.045em;
+  margin-bottom: 32px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+article {
+  padding: 28px;
+}
+article div {
+  margin-bottom: 30px;
+}
+article svg {
+  width: 30px;
+  height: 30px;
+  color: var(--silver);
+}
+small {
+  color: #8c96a6;
+}
+h3 {
+  font-size: 22px;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin: 0 0 15px;
+  text-wrap: balance;
+}
+#faq {
+  max-width: 900px;
+}
+details {
+  margin: 10px 0;
+}
+details[open] {
+  background: #181b20;
+}
+summary {
+  cursor: pointer;
+  padding: 22px 24px;
+  list-style: none;
+  font-weight: bold;
+  color: var(--silver);
+  gap: 20px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:after {
+  content: "+";
+  font: 22px monospace;
+}
+details[open] summary:after {
+  content: "−";
+}
+details p {
+  padding: 0 24px 22px;
+}
+footer {
+  margin-top: 90px;
+  border-top: var(--line);
+}
+@media (max-width: 980px) {
+  nav {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero:after,
+  .hero:before {
+    opacity: 0.42;
+  }
+  .hero p {
+    max-width: 75%;
+  }
+}
+@media (max-width: 700px) {
+  .bar {
+    height: 66px;
+  }
+  .bar img {
+    width: 128px;
+    height: auto;
+  }
+  .links {
+    gap: 12px;
+  }
+  .links svg {
+    width: 19px;
+  }
+  .langs button {
+    padding: 6px;
+  }
+  .hero {
+    padding: 52px 0 34px;
+  }
+  .hero:before,
+  .hero:after {
+    width: 32%;
+    height: 260px;
+    opacity: 0.32;
+  }
+  .hero p {
+    max-width: 100%;
+    font-size: 16px;
+  }
+  .actions {
+    flex-direction: column;
+    margin-top: 22px;
+  }
+  .actions a {
+    width: min(100%, 335px);
+    height: 48px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  h1 {
+    font-size: clamp(32px, 8.8vw, 49px);
+    text-wrap: balance;
+  }
+  h1 br {
+    display: none;
+  }
+  h1 em {
+    display: block;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .tabs button {
+    font-size: 13px;
+    padding: 10px 2px;
+  }
+  .frame {
+    padding: 4px;
+  }
+  #features,
+  #faq {
+    margin-top: 60px;
+  }
+  article {
+    padding: 22px;
+  }
+  summary {
+    padding: 18px;
+  }
+  h2 {
+    margin-bottom: 20px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,64 +1,108 @@
-<div align="center">
+<p align="center"><img src="icon.svg" width="340" alt="DeepWave"></p>
 
-<img src="icon.svg" width="88" alt="FlustWave">
+<h1 align="center">DeepWave 3.6.2 · Windows x64</h1>
+<p align="center"><a href="#ru">Русский</a> · <a href="#en">English</a> · <a href="https://t.me/flustwave_app">Telegram</a></p>
 
-# FlustWave
+<a id="ru"></a>
 
-**Your personal media library for Windows, iPhone and web**<br>
-**Личная медиатека для Windows, iPhone и браузера**
+## Кинотеатр и медиатека без границ. В стиле металла.
 
-[![Latest release](https://img.shields.io/github/v/release/flustwave-app/flustwave?label=release&color=bdaaff&style=flat-square)](https://github.com/flustwave-app/flustwave/releases/latest)
-[![Telegram](https://img.shields.io/badge/Telegram-flustwave__app-229ED9?style=flat-square&logo=telegram&logoColor=white)](https://t.me/flustwave_app)
-![Platform](https://img.shields.io/badge/Windows-x64-8273da?style=flat-square)
-![Interface](https://img.shields.io/badge/UI-RU%20%2F%20EN-534888?style=flat-square)
+Каталог как в Netflix с TMDB из коробки, поиск раздач, встроенный плеер со звуком AC3/DTS, трекер серий и полная кастомизация для Windows.
 
-[![Download for Windows](https://img.shields.io/badge/Download_for_Windows-EXE-c6b6ff?style=for-the-badge)](https://github.com/flustwave-app/flustwave/releases/latest)
-[![Open web app for iOS and browsers](https://img.shields.io/badge/Web_App-iOS_%2F_Browser-8870d8?style=for-the-badge)](https://flustwave-source.vercel.app)
+**[Скачать для Windows (.exe)](https://github.com/deepwave-media/deepwave/releases/latest)** · [Все релизы ↗](https://github.com/deepwave-media/deepwave) · [Telegram](https://t.me/flustwave_app)
 
-[English](#english) · [Русский](#русский) · [All releases / Все релизы](https://github.com/flustwave-app/flustwave/releases)
+### Возможности DeepWave
 
-![FlustWave library with five illustrated covers](library-en.jpg)
+- **Каталог «из коробки»** — Фильмы, сериалы и аниме из TMDB доступны без настройки ключей. DeepWave распознаёт аниме, показывает слоганы и исправляет ослышки при голосовом поиске.
+- **Потоковый просмотр и TorrServer** — Ищите раздачи через JacRed и отбирайте их по качеству и озвучке. Начните просмотр через встроенный локальный движок или подключите свой TorrServer.
+- **Мощный встроенный плеер** — Смотрите MKV с AC3/DTS, усиливайте громкость до 200%, выбирайте дорожки и субтитры. Переключайте серии в боковом списке, включайте «картинку в картинке» или фоновый режим.
+- **Умная медиатека и трекер серий** — Сортируйте тайтлы по статусу и возвращайтесь к ним через историю просмотров. Рядом с S01 · E05 нажмите +1, чтобы отметить серию. Сезон сменится автоматически.
+- **Атмосфера подземелья и живые темы** — Запускайте DeepWave на весь экран без рамок. Выберите металл, карбон, кожу, трайбл или живой космос с кометами. Добавьте свои обои и настройте скринсейвер.
+- **Профили, языки и медиавиджет** — Создайте локальный профиль для каждого в семье и выберите один из шести языков. Управляйте музыкой Windows из виджета. При запуске фильма музыка автоматически встанет на паузу.
 
-</div>
+### Интерфейс
 
-## English
+| Каталог | Встроенный плеер |
+| --- | --- |
+| ![Каталог](catalog-ru.jpg) | ![Плеер](player-ru.jpg) |
+| **Медиатека** | **Оформление** |
+| ![Медиатека](library-ru.jpg) | ![Оформление](themes-ru.jpg) |
 
-Follow [FlustWave on Telegram](https://t.me/flustwave_app) for news and release announcements.
+### FAQ
 
-Keep track of films, TV shows and anime on your PC. Mark what you're watching, rate finished titles and roll the dice to choose something from **Later**.
+<details><summary>Нужен ли свой ключ TMDB?</summary>
 
-- **Local library.** Browse your collection offline without an account. Export your entries and covers as a ZIP backup.
-- **Personal themes.** Mix up to five colors, adjust the gradient angle and save presets.
-- **TMDB search.** Connect your own API key to look up titles and posters. Search and cover requests send titles to TMDB.
-- **Import and recovery.** Bring in Letterboxd or Kinopoisk CSV lists and schedule snapshots of your entries.
-- **Updates.** FlustWave checks GitHub at startup. Choose when to download and restart.
+Нет. Откройте каталог при подключении к интернету. Ключ для загрузки подборок, описаний и обложек уже настроен.
 
-[Get the latest release](https://github.com/flustwave-app/flustwave/releases/latest), open **Assets** and run the file ending in `.exe`. The installer is unsigned. If Windows SmartScreen warns you, verify the source and cancel if unsure.
+</details>
 
-[Theme settings](themes-en.jpg) · [Random pick](pick-en.jpg)
+<details><summary>Как смотреть через TorrServer?</summary>
 
-## Русский
+Откройте тайтл, нажмите «Смотреть» и выберите раздачу и файл. Встроенный движок работает на вашем ПК. Если у вас уже есть TorrServer, укажите его адрес в настройках подключения.
 
-Новости проекта и анонсы обновлений — в [Telegram-канале FlustWave](https://t.me/flustwave_app).
+</details>
 
-Соберите фильмы, сериалы и аниме в одной медиатеке. Отмечайте, что смотрите, ставьте оценки и нажимайте на кубик, чтобы выбрать тайтл из списка **«Позже»**.
+<details><summary>Поддерживаются ли MKV и многоканальный звук?</summary>
 
-![Медиатека FlustWave](library-ru.jpg)
+Да, плеер читает MKV и звуковые дорожки AC3 и DTS. Выберите нужную дорожку в плеере. Число каналов на выходе зависит от устройства и настроек звука Windows.
 
-- **Локальное хранение.** Коллекция доступна без регистрации и интернета. Записи и обложки можно сохранить в ZIP.
-- **Свои темы.** Смешивайте до пяти цветов, меняйте угол градиента и сохраняйте пресеты.
-- **Поиск по TMDB.** Подключите свой API-ключ для поиска и загрузки постеров. При запросах в TMDB передаются названия тайтлов.
-- **Импорт и восстановление.** Перенесите списки из CSV Кинопоиска или Letterboxd и настройте расписание снимков медиатеки.
-- **Обновления.** При запуске FlustWave проверяет GitHub. Вы выбираете, когда скачать обновление и перезапустить приложение.
+</details>
 
-[![Скачать для Windows](https://img.shields.io/badge/Скачать_для_Windows-EXE-c6b6ff?style=for-the-badge)](https://github.com/flustwave-app/flustwave/releases/latest)
+<details><summary>Как перенести медиатеку на другой ПК?</summary>
 
-[Открыть веб-версию для iOS и браузера ↗](https://flustwave-source.vercel.app)
+В настройках откройте «Данные» и нажмите «Сохранить ZIP». Перенесите архив с записями и обложками на новый ПК и выберите «Открыть ZIP». Добавятся только отсутствующие записи.
 
-В разделе **Assets** скачайте и запустите файл с расширением `.exe`. Установщик не подписан цифровой подписью. Если SmartScreen покажет предупреждение, проверьте источник файла. Если сомневаетесь, отмените установку.
-
-[Настройки тем](themes-ru.jpg) · [Случайный выбор](pick-ru.jpg)
+</details>
 
 ---
 
-This product uses the TMDB API but is not endorsed or certified by TMDB.
+<a id="en"></a>
+
+## Cinema & Media Library Without Limits. Forged in Metal.
+
+A Netflix-style catalog with TMDB built in, torrent search, a player with AC3/DTS audio, episode tracking and full customization for Windows.
+
+**[Download for Windows (.exe)](https://github.com/deepwave-media/deepwave/releases/latest)** · [All releases ↗](https://github.com/deepwave-media/deepwave) · [Telegram](https://t.me/flustwave_app)
+
+### DeepWave features
+
+- **Catalog out of the box** — Browse TMDB movies, series and anime without setting up an API key. DeepWave detects anime, displays taglines and corrects misheard voice searches.
+- **Streaming with TorrServer** — Search JacRed and filter results by quality and audio language or dub. Stream with the built-in local engine or connect your own TorrServer.
+- **Built-in player** — Play MKV with AC3/DTS audio, boost volume to 200% and select audio tracks and subtitles. Switch episodes in the sidebar, use picture-in-picture or keep playing in the background.
+- **Library and episode tracker** — Browse titles by watch status or revisit your watch history. Press +1 next to S01 · E05 to mark an episode watched. The tracker moves to the next season automatically.
+- **Underground style and live themes** — Launch in frameless full screen. Choose metal, carbon fiber, leather, tribal patterns or an animated starfield with comets. Add your own wallpaper and set up a screensaver.
+- **Profiles, languages and media controls** — Set up local profiles for the whole family and choose from six interface languages. Control Windows music from the widget. Music pauses automatically when a movie starts.
+
+### Interface
+
+| Catalog | Built-in player |
+| --- | --- |
+| ![Catalog](catalog-en.jpg) | ![Player](player-en.jpg) |
+| **Library** | **Appearance** |
+| ![Library](library-en.jpg) | ![Appearance](themes-en.jpg) |
+
+### FAQ
+
+<details><summary>Do I need a TMDB API key?</summary>
+
+No. Connect to the internet and open the catalog. Access to TMDB collections, descriptions and posters is already configured.
+
+</details>
+
+<details><summary>How do I stream with TorrServer?</summary>
+
+Open a title, select Watch, then pick a torrent and file. The built-in engine runs on your PC. To use an existing TorrServer, enter its address in connection settings.
+
+</details>
+
+<details><summary>Can I play MKV files with multichannel audio?</summary>
+
+Yes. The player supports MKV files with AC3 and DTS tracks. Select the track in the player. The number of output channels depends on your device and Windows audio settings.
+
+</details>
+
+<details><summary>How do I move my library to another PC?</summary>
+
+Open Settings → Data and save a ZIP archive. Copy it to the new PC and open the ZIP in the same section. The archive includes entries and covers. Only missing entries are added.
+
+</details>
