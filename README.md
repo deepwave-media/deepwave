@@ -1,7 +1,7 @@
 <p align="center"><img src="icon.svg" width="340" alt="DeepWave"></p>
 
 <h1 align="center">DeepWave 3.6.2 · Windows x64</h1>
-<p align="center"><a href="#ru">Русский</a> · <a href="#en">English</a> · <a href="https://t.me/flustwave_app">Telegram</a></p>
+<p align="center"><a href="#ru">Русский</a> · <a href="#en">English</a> · <a href="https://t.me/deepwave_app">Telegram</a></p>
 
 <a id="ru"></a>
 
@@ -9,7 +9,7 @@
 
 Каталог как в Netflix с TMDB из коробки, поиск раздач, встроенный плеер со звуком AC3/DTS, трекер серий и полная кастомизация для Windows.
 
-**[Скачать для Windows (.exe)](https://github.com/deepwave-media/deepwave/releases/latest)** · [Все релизы ↗](https://github.com/deepwave-media/deepwave) · [Telegram](https://t.me/flustwave_app)
+**[Скачать для Windows (.exe)](https://github.com/deepwave-media/deepwave/releases/latest)** · [Все релизы ↗](https://github.com/deepwave-media/deepwave) · [Telegram](https://t.me/deepwave_app)
 
 ### Возможности DeepWave
 
@@ -62,7 +62,7 @@
 
 A Netflix-style catalog with TMDB built in, torrent search, a player with AC3/DTS audio, episode tracking and full customization for Windows.
 
-**[Download for Windows (.exe)](https://github.com/deepwave-media/deepwave/releases/latest)** · [All releases ↗](https://github.com/deepwave-media/deepwave) · [Telegram](https://t.me/flustwave_app)
+**[Download for Windows (.exe)](https://github.com/deepwave-media/deepwave/releases/latest)** · [All releases ↗](https://github.com/deepwave-media/deepwave) · [Telegram](https://t.me/deepwave_app)
 
 ### DeepWave features
 
