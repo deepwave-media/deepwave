@@ -16,7 +16,7 @@ function select(lang) {
   const heading = document
     .querySelector("h1 span[lang=" + lang + "]")
     .innerText.replace(/\s+/g, " ");
-  document.title = "DeepWave 3.6.2 — " + heading;
+  document.title = "DeepWave — " + heading;
   document.querySelector("meta[name=description]").content =
     document.querySelector(".hero p span[lang=" + lang + "]").textContent;
   document.querySelector('meta[property="og:description"]').content = heading;

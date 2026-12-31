@@ -68,7 +68,7 @@ nav,
 .actions,
 .actions a,
 .tabs,
-.version,
+.platform,
 .langs,
 article div,
 summary {
@@ -142,14 +142,14 @@ summary:hover {
   right: 0;
   transform: scaleX(-1);
 }
-.version,
+.platform,
 .actions,
 .actions a,
 .tabs {
   justify-content: center;
   gap: 12px;
 }
-.version,
+.platform,
 small {
   font:
     600 13px Consolas,
@@ -157,8 +157,8 @@ small {
   letter-spacing: 1px;
   color: #bbc2ce;
 }
-.version:after,
-.version:before {
+.platform:after,
+.platform:before {
   content: "";
   width: 38px;
   height: 1px;
