@@ -1,6 +1,11 @@
-<p align="center"><img src="icon.svg" width="340" alt="DeepWave"></p>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icon.svg">
+    <img src="icon-light.svg" width="340" alt="DeepWave">
+  </picture>
+</p>
 
-<h1 align="center">DeepWave 3.6.2 · Windows x64</h1>
+<h1 align="center">DeepWave · Windows x64</h1>
 <p align="center"><a href="#ru">Русский</a> · <a href="#en">English</a> · <a href="https://t.me/deepwave_app">Telegram</a></p>
 
 <a id="ru"></a>
