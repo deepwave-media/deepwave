@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="icon.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="icon-dark.svg">
     <img src="icon-light.svg" width="340" alt="DeepWave">
   </picture>
 </p>
